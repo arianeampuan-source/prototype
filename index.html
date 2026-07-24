@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Wings</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="game">
+
+        <!-- TOP UI -->
+        <div id="topUI">
+
+            <div class="game-title">
+                🐦 WORD WINGS
+            </div>
+
+            <div class="sentence-box">
+                <p>Build the sentence:</p>
+                <h2 id="sentenceDisplay">The ___ ___ bright.</h2>
+            </div>
+
+            <div class="stats">
+                <span>⭐ Score: <b id="score">0</b></span>
+                <span>❤️ Lives: <b id="lives">3</b></span>
+                <span>🏆 Level: <b id="level">1</b></span>
+            </div>
+
+        </div>
+
+
+        <!-- GAME AREA -->
+        <div id="gameArea">
+
+            <!-- BACKGROUND -->
+            <div class="cloud cloud1">☁️</div>
+            <div class="cloud cloud2">☁️</div>
+            <div class="cloud cloud3">☁️</div>
+
+            <!-- BIRD -->
+            <div id="bird">🐦</div>
+
+            <!-- WORDS WILL APPEAR HERE -->
+
+            <!-- START SCREEN -->
+            <div id="startScreen">
+
+                <h1>🐦 WORD WINGS</h1>
+
+                <p>
+                    Help the little bird build sentences!
+                </p>
+
+                <p>
+                    Collect the words in the correct order.
+                </p>
+
+                <button id="startButton">
+                    START GAME
+                </button>
+
+            </div>
+
+
+            <!-- GAME OVER -->
+            <div id="gameOverScreen">
+
+                <h1>💥 GAME OVER</h1>
+
+                <p>Your Score:</p>
+
+                <h2 id="finalScore">0</h2>
+
+                <button id="restartButton">
+                    PLAY AGAIN
+                </button>
+
+            </div>
+
+
+            <!-- FEEDBACK -->
+            <div id="feedback"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,377 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #87ceeb;
+    overflow: hidden;
+}
+
+/* MAIN GAME */
+
+#game {
+    width: 100vw;
+    height: 100vh;
+}
+
+/* TOP UI */
+
+#topUI {
+    position: absolute;
+    width: 100%;
+    height: 150px;
+    top: 0;
+    left: 0;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    z-index: 10;
+
+    padding: 15px;
+}
+
+/* TITLE */
+
+.game-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* SENTENCE */
+
+.sentence-box {
+    background: #f1f8ff;
+    padding: 10px 25px;
+    border-radius: 15px;
+    text-align: center;
+
+    border: 3px solid #3498db;
+}
+
+.sentence-box p {
+    font-size: 14px;
+    color: #555;
+}
+
+.sentence-box h2 {
+    color: #2980b9;
+}
+
+/* STATS */
+
+.stats {
+    display: flex;
+    gap: 20px;
+
+    font-size: 18px;
+}
+
+/* GAME AREA */
+
+#gameArea {
+    position: absolute;
+
+    top: 150px;
+    left: 0;
+
+    width: 100%;
+    height: calc(100vh - 150px);
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        #6dd5fa,
+        #ffffff
+    );
+}
+
+/* GROUND */
+
+#gameArea::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 70px;
+
+    background: #58b368;
+
+    border-top: 8px solid #3d8b40;
+}
+
+/* BIRD */
+
+#bird {
+    position: absolute;
+
+    left: 150px;
+    top: 250px;
+
+    font-size: 55px;
+
+    z-index: 5;
+
+    transform: rotate(0deg);
+
+    transition: transform 0.1s;
+}
+
+/* WORDS */
+
+.word {
+    position: absolute;
+
+    padding: 12px 20px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    border: 3px solid #3498db;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    color: #2c3e50;
+
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+
+    z-index: 4;
+
+    white-space: nowrap;
+}
+
+/* CORRECT WORD COLORS */
+
+.word.noun {
+    border-color: #e67e22;
+}
+
+.word.verb {
+    border-color: #9b59b6;
+}
+
+.word.adjective {
+    border-color: #2ecc71;
+}
+
+.word.other {
+    border-color: #3498db;
+}
+
+/* OBSTACLES */
+
+.obstacle {
+    position: absolute;
+
+    font-size: 70px;
+
+    z-index: 3;
+}
+
+/* CLOUDS */
+
+.cloud {
+    position: absolute;
+
+    font-size: 80px;
+
+    opacity: 0.8;
+
+    animation: cloudMove 15s linear infinite;
+}
+
+.cloud1 {
+    top: 50px;
+    left: 10%;
+}
+
+.cloud2 {
+    top: 180px;
+    left: 60%;
+}
+
+.cloud3 {
+    top: 350px;
+    left: 30%;
+}
+
+@keyframes cloudMove {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-200px);
+    }
+
+}
+
+/* START SCREEN */
+
+#startScreen,
+#gameOverScreen {
+
+    position: absolute;
+
+    width: 450px;
+
+    max-width: 90%;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: white;
+
+    padding: 40px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+    z-index: 20;
+}
+
+#startScreen h1,
+#gameOverScreen h1 {
+
+    color: #2980b9;
+
+    margin-bottom: 20px;
+}
+
+#startScreen p {
+
+    margin: 10px;
+
+    color: #555;
+
+}
+
+/* BUTTON */
+
+button {
+
+    margin-top: 20px;
+
+    padding: 15px 35px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    border: none;
+
+    border-radius: 25px;
+
+    background: #3498db;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+button:hover {
+
+    background: #2980b9;
+
+    transform: scale(1.05);
+
+}
+
+/* GAME OVER */
+
+#gameOverScreen {
+
+    display: none;
+
+}
+
+/* FEEDBACK */
+
+#feedback {
+
+    position: absolute;
+
+    top: 30px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    z-index: 15;
+
+    pointer-events: none;
+
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    #topUI {
+
+        height: 180px;
+
+        flex-direction: column;
+
+        gap: 5px;
+
+    }
+
+    #gameArea {
+
+        top: 180px;
+
+        height: calc(100vh - 180px);
+
+    }
+
+    .game-title {
+
+        font-size: 22px;
+
+    }
+
+    .sentence-box {
+
+        padding: 5px 15px;
+
+    }
+
+    .sentence-box h2 {
+
+        font-size: 18px;
+
+    }
+
+    .stats {
+
+        font-size: 14px;
+
+    }
+
+}
